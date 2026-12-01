@@ -11,6 +11,10 @@ from report import paired_interval, write_csv
 REVISION = "010d94c64b7479397c062f49053993e714713914"
 REPO = "https://github.com/arman1o1/nano-flint-moe-grpo"
 RAW = f"https://raw.githubusercontent.com/arman1o1/nano-flint-moe-grpo/{REVISION}/colab_out_7b"
+HISTORY_SHA256 = {
+    "base": "81916f5f54190464c11f414fa555b75524ec820ae86b6382923af99d54282ec2",
+    "flint": "a81cc96199bac5cf2caa1c11b9ba31ce8c31e7bc773bef4cc6bf01086ec17573",
+}
 
 
 def outcomes(group, source):
@@ -20,6 +24,9 @@ def outcomes(group, source):
             raw = stream.read()
     else:
         raw = (source / filename).read_bytes()
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    if digest != HISTORY_SHA256[group]:
+        raise ValueError(f"{filename} differs from the pinned Nano-Flint history")
     records = json.loads(raw)
     indexed = {}
     for row in records:
@@ -32,7 +39,7 @@ def outcomes(group, source):
         if row["t2_attempted"] != (first == 0) or row["turn2_repaired"] != final-first:
             raise ValueError(f"Inconsistent repair outcomes for task {task}")
         indexed[task] = (int(first), int(final))
-    return indexed, hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    return indexed, digest
 
 
 def contrast(base, flint):

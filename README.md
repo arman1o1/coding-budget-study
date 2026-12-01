@@ -22,6 +22,12 @@ A cap is a ceiling. Early EOS saves tokens. The repair decision never sees a hid
 
 ## Reproduce
 
+To regenerate the pilot chart and paired statistics from the 48 checked-in observations, clone this repository and run the following command with Python 3.12. This uses only the standard library.
+
+```console
+python report.py results/pilot/qwen05.jsonl results/pilot/qwen15.jsonl --out results/pilot
+```
+
 Python 3.12 suffices for historical analysis, dataset preparation and reporting.
 
 ```console
@@ -30,7 +36,7 @@ python data_eval.py
 python -m unittest discover -v
 ```
 
-For live scoring, pre-pull the Docker image with `docker pull python:3.11-slim`, or install `wasmtime==38.0.0`, run `python setup_wasm.py`, and set `CODING_BUDGET_WASM` to the printed absolute path. Each WASI guest has a fresh memory limit, fuel limit, and no host-directory or network access. The shipped WASI reference audit passed 299 of 303 upstream solutions. The full experiment repeats this audit using the selected verifier and writes both the failed IDs and the eligible cohorts before inference. [Reference audit](results/reference_audit.json)
+For live scoring, pre-pull the Docker image with `docker pull python:3.11-slim`, or install `wasmtime==38.0.0`, run `python setup_wasm.py`, and set `CODING_BUDGET_WASM` to the printed absolute path. Each WASI guest runs with a 128 MiB memory ceiling and an instruction budget. A supervising process terminates a case that exceeds 30 seconds of wall time and starts a new worker for the next case. The guest receives no host-directory or network access. With the verifier configured, run `python replay_pilot.py` to re-grade both saved traces without downloading model weights. The shipped WASI reference audit passed 299 of 303 upstream solutions. The full experiment repeats this audit using the selected verifier and writes both the failed IDs and the eligible cohorts before inference. [Reference audit](results/reference_audit.json)
 
 With the HF dependencies and full adapter installed, run the whole experiment:
 
@@ -48,3 +54,7 @@ python report.py results/pilot/qwen05.jsonl results/pilot/qwen15.jsonl --out res
 ```
 
 The chart plots solve fraction against mean generated tokens per task; each dataset has its own panel. Missing or unequal task sets are flagged in paired contrasts. Reported latency is the sum of model-request times, with end-to-end grading time recorded separately in the raw trace. Latency depends on local hardware and machine load.
+
+## License
+
+The project code uses the [MIT License](LICENSE). MBPP and HumanEval retain their upstream terms and attribution. [Dataset licenses](data/README.md)

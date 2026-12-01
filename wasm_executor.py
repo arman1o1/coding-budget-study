@@ -1,8 +1,11 @@
 """Run the benchmark verifier in a fresh, capability-free WASI guest."""
+import atexit
 from functools import lru_cache
 import hashlib
+import multiprocessing
 import os
 from pathlib import Path
+from threading import Lock
 
 
 @lru_cache(maxsize=1)
@@ -21,7 +24,7 @@ def runtime():
     return engine, linker, wt.Module(engine, wasm)
 
 
-def run_script(script):
+def _execute(script):
     import wasmtime as wt
 
     engine, linker, module = runtime()
@@ -40,3 +43,74 @@ def run_script(script):
         except wt.Trap:
             return 25
     return 0
+
+
+def _worker(channel):
+    try:
+        runtime()  # Compile once. Each request still receives a fresh guest store.
+        channel.send(("ready", None))
+        while True:
+            channel.send(("result", _execute(channel.recv())))
+    except EOFError:
+        pass
+    except Exception as exc:
+        channel.send(("error", f"{type(exc).__name__}: {exc}"))
+    finally:
+        channel.close()
+
+
+class Supervisor:
+    def __init__(self, worker=_worker, timeout=30):
+        self.worker = worker
+        self.timeout = timeout
+        self.process = None
+        self.channel = None
+        self.lock = Lock()
+
+    def close(self):
+        if self.channel is not None:
+            self.channel.close()
+            self.channel = None
+        if self.process is not None:
+            if self.process.is_alive():
+                self.process.kill()
+            self.process.join()
+            self.process.close()
+            self.process = None
+
+    def start(self):
+        context = multiprocessing.get_context("spawn")
+        self.channel, child = context.Pipe()
+        self.process = context.Process(target=self.worker, args=(child,), daemon=True)
+        self.process.start()
+        child.close()
+        if not self.channel.poll(120):
+            raise RuntimeError("WASI worker timed out during initialization")
+        kind, message = self.channel.recv()
+        if kind != "ready":
+            raise RuntimeError(f"WASI initialization failed: {message}")
+
+    def run(self, script):
+        with self.lock:
+            try:
+                if self.process is None:
+                    self.start()
+                self.channel.send(script)
+                if not self.channel.poll(self.timeout):
+                    self.close()
+                    return 25
+                kind, value = self.channel.recv()
+                if kind != "result":
+                    raise RuntimeError(f"WASI worker failed: {value}")
+                return value
+            except Exception:
+                self.close()
+                raise
+
+
+_supervisor = Supervisor()
+atexit.register(_supervisor.close)
+
+
+def run_script(script):
+    return _supervisor.run(script)
