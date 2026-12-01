@@ -1,0 +1,11 @@
+.runtime/
+__pycache__/
+*.db
+*.db-journal
+*.pt
+*.safetensors
+.venv/
+*.db-wal
+*.db-shm
+*.gguf
+.env

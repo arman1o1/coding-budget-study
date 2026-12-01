@@ -1,0 +1,21 @@
+{
+  "model": "Qwen2.5-Coder-0.5B-Instruct-Q4_K_M",
+  "revision": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "adapter": null,
+  "inputs": [
+    "2cb0a2cfb16266e3d3ba634f71a3687be0d71fe29bede47259eb7f5d807421aa",
+    "30abbf6e8cb836a903981100c1e69df8c14f30556a062661fcb890ad78527d6a"
+  ],
+  "limit": 2,
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "server": "f214bd6c1dfc526939e5dd3970cd9cdb34a469f10fbe09528509e991f1670039",
+  "verifier": "wasi",
+  "code": {
+    "study.py": "62720c7239329b6658422e84f2f79e899f90c3e3e2b70ec4c0039fff534c079f",
+    "data_eval.py": "53bfa448dfa7908f26e0527ac7c4c6bab5dc32daac37f4b7a49acc7294d59074",
+    "wasm_executor.py": "42fcee6543009818c6aa43ab35a48ca538442694d6e47ed2e285bed1bce661e0",
+    "model_backend.py": "41425bc2f56cfde73183a9fa85766340504228aa42fb27fb945f34537d575ab5",
+    "local_server.py": "6c20f15ee978d1c5ef1bb3a9b4a2f3393e500017256e5e3cf8b3529ec4d63d4f"
+  }
+}

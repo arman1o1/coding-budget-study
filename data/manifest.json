@@ -1,0 +1,36 @@
+{
+  "sources": {
+    "mbpp.json": [
+      "https://raw.githubusercontent.com/google-research/google-research/64170b92c64837f51cec8bae8ac48bf6da8e6b54/mbpp/sanitized-mbpp.json",
+      "ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9"
+    ],
+    "humaneval.jsonl.gz": [
+      "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+      "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef"
+    ]
+  },
+  "historical_id_sha256": "7652718d45c6bbf8a09184cf4d9f317ac3cb377341b4cd09180c747142bd4b53",
+  "fresh_exclusions": [
+    "HumanEval/45",
+    "HumanEval/61",
+    "HumanEval/69",
+    "HumanEval/71",
+    "HumanEval/79",
+    "HumanEval/85",
+    "HumanEval/116",
+    "HumanEval/120",
+    "HumanEval/142",
+    "HumanEval/158",
+    "HumanEval/161"
+  ],
+  "files": {
+    "mbpp": {
+      "tasks": 150,
+      "sha256": "2cb0a2cfb16266e3d3ba634f71a3687be0d71fe29bede47259eb7f5d807421aa"
+    },
+    "humaneval": {
+      "tasks": 153,
+      "sha256": "30abbf6e8cb836a903981100c1e69df8c14f30556a062661fcb890ad78527d6a"
+    }
+  }
+}

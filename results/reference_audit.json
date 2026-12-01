@@ -1,0 +1,36 @@
+{
+  "mbpp": {
+    "tasks": 150,
+    "failures": [
+      {
+        "task_id": "MBPP/123",
+        "public": false,
+        "public_feedback": "Execution exceeded its resource limit.",
+        "final": false
+      }
+    ]
+  },
+  "humaneval": {
+    "tasks": 153,
+    "failures": [
+      {
+        "task_id": "HumanEval/75",
+        "public": false,
+        "public_feedback": "Execution exceeded its resource limit.",
+        "final": false
+      },
+      {
+        "task_id": "HumanEval/147",
+        "public": true,
+        "public_feedback": "",
+        "final": false
+      },
+      {
+        "task_id": "HumanEval/36",
+        "public": true,
+        "public_feedback": "",
+        "final": false
+      }
+    ]
+  }
+}

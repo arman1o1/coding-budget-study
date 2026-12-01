@@ -1,0 +1,50 @@
+{
+  "revision": "010d94c64b7479397c062f49053993e714713914",
+  "source": "https://github.com/arman1o1/nano-flint-moe-grpo/tree/010d94c64b7479397c062f49053993e714713914/colab_out_7b",
+  "lf_normalized_sha256": {
+    "base_eval_history.json": "81916f5f54190464c11f414fa555b75524ec820ae86b6382923af99d54282ec2",
+    "flint_eval_history.json": "a81cc96199bac5cf2caa1c11b9ba31ce8c31e7bc773bef4cc6bf01086ec17573"
+  },
+  "first": {
+    "n": 150,
+    "base": 48,
+    "flint": 118,
+    "flint_only": 72,
+    "base_only": 2,
+    "both": 46,
+    "neither": 30,
+    "delta": 0.4666666666666667,
+    "ci95": [
+      0.33367962004687257,
+      0.5731651668877724
+    ]
+  },
+  "final": {
+    "n": 150,
+    "base": 119,
+    "flint": 124,
+    "flint_only": 17,
+    "base_only": 12,
+    "both": 107,
+    "neither": 14,
+    "delta": 0.03333333333333333,
+    "ci95": [
+      -0.08179162996406575,
+      0.1464973887065959
+    ]
+  },
+  "change_in_gap": {
+    "n": 150,
+    "base": 71,
+    "flint": 6,
+    "flint_only": 2,
+    "base_only": 67,
+    "both": 4,
+    "neither": 77,
+    "delta": -0.43333333333333335,
+    "ci95": [
+      -0.5402398579481869,
+      -0.30163377240994294
+    ]
+  }
+}

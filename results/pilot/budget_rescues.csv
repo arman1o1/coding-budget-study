@@ -1,0 +1,9 @@
+dataset,model,prompt_style,tasks,failed_at_256,failed_and_capped_at_256,rescued_after_cap,rescued_without_cap,solved_at_256_lost_at_1024
+humaneval,Qwen2.5-Coder-0.5B-Instruct-Q4_K_M,code-only,2,2,0,0,0,0
+humaneval,Qwen2.5-Coder-0.5B-Instruct-Q4_K_M,original,2,2,1,0,0,0
+humaneval,Qwen2.5-Coder-1.5B-Instruct-Q4_K_M,code-only,2,2,0,0,0,0
+humaneval,Qwen2.5-Coder-1.5B-Instruct-Q4_K_M,original,2,2,2,0,0,0
+mbpp,Qwen2.5-Coder-0.5B-Instruct-Q4_K_M,code-only,2,0,0,0,0,0
+mbpp,Qwen2.5-Coder-0.5B-Instruct-Q4_K_M,original,2,1,0,0,0,0
+mbpp,Qwen2.5-Coder-1.5B-Instruct-Q4_K_M,code-only,2,0,0,0,0,0
+mbpp,Qwen2.5-Coder-1.5B-Instruct-Q4_K_M,original,2,1,1,0,0,0
